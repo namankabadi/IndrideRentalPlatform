@@ -98,4 +98,4 @@ gh auth login
 gh auth setup-git
 ```
 
-Never commit `.env`, Docker volumes, database exports, `node_modules`, Maven `target`, or Gradle build outputs.
+
