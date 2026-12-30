@@ -1,0 +1,46 @@
+# Dependencies
+**/node_modules/
+**/.pnp/
+**/.pnp.js
+
+# Java, Maven, and Gradle
+**/target/
+**/build/
+**/.gradle/
+**/.mvn/timing.properties
+
+# IDE and editor files
+.idea/
+.vscode/
+.project/
+.project
+.classpath/
+.settings/
+*.iml
+*.ipr
+*.iws
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+**/*.pem
+**/*.key
+
+# Logs and generated files
+*.log
+*.tmp
+*.rar
+*.zip
+
+# Frontend
+**/coverage/
+**/build/
+**/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db

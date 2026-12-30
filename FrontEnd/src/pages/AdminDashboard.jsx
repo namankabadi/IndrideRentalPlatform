@@ -1,0 +1,10 @@
+import React,{useEffect,useState} from 'react';
+import axios from 'axios';
+import {useNavigate} from 'react-router-dom';
+const AdminDashboard=()=>{
+ const [analytics,setAnalytics]=useState({}); const [tickets,setTickets]=useState([]); const [bookings,setBookings]=useState([]); const navigate=useNavigate();
+ useEffect(()=>{const token=localStorage.getItem('token');if(localStorage.getItem('role')!=='admin'||token!== 'admin-token'){navigate('/admin-login');return;}Promise.all([axios.get('http://localhost:8080/api/v1/admin/analytics'),axios.get('http://localhost:8080/api/v1/admin/tickets'),axios.get('http://localhost:8080/api/v1/admin/bookings')]).then(([a,t,b])=>{setAnalytics(a.data);setTickets(t.data);setBookings(b.data)}).catch(()=>{});},[navigate]);
+ const updateTicket=async(id,status)=>{const r=await axios.patch(`http://localhost:8080/api/v1/admin/tickets/${id}`,{status,response:'Updated by admin'});setTickets(items=>items.map(t=>t.id===id?r.data:t));};
+ return <div style={{maxWidth:1100,margin:'30px auto',padding:20}}><h2>Admin Analytics</h2><div style={{display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:12}}>{Object.entries(analytics).map(([k,v])=><div key={k} style={{border:'1px solid #ddd',borderRadius:8,padding:12}}><strong>{k}</strong><h3>{typeof v==='number'?v:v}</h3></div>)}</div><h3 style={{marginTop:30}}>Bookings</h3><table width='100%' border='1'><thead><tr><th>ID</th><th>Vehicle</th><th>Customer</th><th>Status</th><th>Pickup</th><th>Dropoff</th></tr></thead><tbody>{bookings.map(b=><tr key={b._id||b.id}><td>{b.id||b._id}</td><td>{b.vehicleId}</td><td>{b.userId}</td><td>{b.status}</td><td>{b.pickupDate?.$date||b.pickupDate}</td><td>{b.dropoffDate?.$date||b.dropoffDate}</td></tr>)}</tbody></table><h3 style={{marginTop:30}}>Support Tickets</h3><table width='100%' border='1'><thead><tr><th>Subject</th><th>Customer</th><th>Status</th><th>Action</th></tr></thead><tbody>{tickets.map(t=><tr key={t.id}><td>{t.subject}</td><td>{t.customerId}</td><td>{t.status}</td><td>{t.status==='OPEN'&&<button onClick={()=>updateTicket(t.id,'RESOLVED')}>Resolve</button>}</td></tr>)}</tbody></table></div>;
+};
+export default AdminDashboard;

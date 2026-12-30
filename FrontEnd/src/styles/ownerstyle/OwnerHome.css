@@ -1,0 +1,116 @@
+.herosection {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 20px;
+}
+
+.heroleft, .heroright {
+    flex: 1;
+    min-width: 300px;
+    max-width: 600px;
+}
+
+.herocarimg {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin-top: 30px;
+}
+
+.addvehicle-form {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.radiooption {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.radio-row1, .radio-row2 {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.one-radio label {
+    margin-right: 10px;
+}
+
+.submit-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 250px;
+    height: 39px;
+    color: #fff;
+    background: #043b49;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.image-preview img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 2px solid rgb(87, 87, 180);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.image-preview img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#vehicleType, #listunlistid {
+    width: 100%;
+    max-width: 210px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+    }
+
+    .radio-row1, .radio-row2 {
+        flex-direction: column;
+    }
+
+    .radiooption {
+        justify-content: flex-start;
+    }
+
+    .submit-form {
+        width: 100%;
+    }
+}

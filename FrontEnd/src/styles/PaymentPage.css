@@ -1,0 +1,46 @@
+/* PaymentPage.css */
+.payment-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.payment-page h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.vehicle-details,
+.booking-details {
+  margin-bottom: 20px;
+}
+
+.vehicle-details p,
+.booking-details p {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+/* 34414f 96a0aa */
+
+.edit-button {
+  padding: 10px 20px;
+  font-size: 18px;
+  background-color: #34414f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.edit-button:hover {
+  background-color: #043b49; /* corrected syntax */
+}
+
+.loading-message {
+  font-size: 18px;
+  text-align: center;
+}

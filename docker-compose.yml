@@ -1,0 +1,204 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: indiride-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Create .env and set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: indiride
+    ports:
+      - "3306:3306"
+    volumes:
+      - indiride-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  mongodb:
+    image: mongo:7
+    container_name: indiride-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - indiride-mongo-data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.runCommand({ping:1}).ok' | grep 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  customer-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/indiride_customer_registration
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/indiride?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Create .env and set MYSQL_ROOT_PASSWORD}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Create .env and set JWT_SECRET_KEY}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    expose: ["4000"]
+
+  owner-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/indiride_owner_registration
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/indiride?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Create .env and set MYSQL_ROOT_PASSWORD}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Create .env and set JWT_SECRET_KEY}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    expose: ["4200"]
+
+  booking-data-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/booking_data_microservice
+    expose: ["7677"]
+
+  vehicle-booking-empty-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.gradle
+      args:
+        MODULE: Backend_Microservice/vehicle_booking_microservice
+    expose: ["8081"]
+
+  vehicle-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/Search_Microservice
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/indiride
+      VEHICLE_URI: http://vehicle-service:8600
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    expose: ["8600"]
+
+  booking-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/vehiclebooking_microservice
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/indiride
+      VEHICLE_URI: http://vehicle-service:8600
+      NOTIFICATION_URI: http://notification-service:8760
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      vehicle-service:
+        condition: service_started
+      notification-service:
+        condition: service_started
+    expose: ["8700"]
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/booking_history_microservice
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/indiride
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    expose: ["8750"]
+
+  wallet-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/wallet_microservice
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/indiride
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    expose: ["5050"]
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/notification_microservice
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/indiride
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    expose: ["8760"]
+
+  admin-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/admin_support_microservice
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongodb:27017/indiride
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@indiride.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Create .env and set ADMIN_PASSWORD}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    expose: ["8780"]
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.microservice
+      args:
+        MODULE: Backend_Microservice/../api_gateway
+    environment:
+      CUSTOMER_URI: http://customer-service:4000
+      OWNER_URI: http://owner-service:4200
+      VEHICLE_URI: http://vehicle-service:8600
+      BOOKING_URI: http://booking-service:8700
+      PAYMENT_URI: http://payment-service:8750
+      WALLET_URI: http://wallet-service:5050
+      NOTIFICATION_URI: http://notification-service:8760
+      ADMIN_URI: http://admin-service:8780
+    depends_on:
+      - customer-service
+      - owner-service
+      - vehicle-service
+      - booking-service
+      - payment-service
+      - wallet-service
+      - notification-service
+      - admin-service
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./FrontEnd
+      dockerfile: Dockerfile
+    depends_on:
+      - api-gateway
+    ports:
+      - "3000:80"
+
+volumes:
+  indiride-mysql-data:
+  indiride-mongo-data:

@@ -1,0 +1,13 @@
+.git
+.github
+.idea
+.vscode
+**/node_modules
+**/target
+**/build
+**/.gradle
+*.rar
+*.zip
+.env
+.env.*
+*.log

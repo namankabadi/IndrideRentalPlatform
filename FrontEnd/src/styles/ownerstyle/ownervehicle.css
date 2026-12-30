@@ -1,0 +1,211 @@
+.container1 {
+    padding: 20px;
+    text-align: center;
+    /* Remove fixed height and width */
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Adjust the minimum width and maximum width */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-top: 5px solid rgb(4, 59, 73);
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Reduce the hover translation */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Adjust the hover box-shadow */
+}
+
+.card h2 {
+    color: rgb(87, 87, 180);
+}
+
+.card p {
+    color: #555;
+}
+
+.image-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.image-container img {
+    width: 100%; /* Make images fill the container */
+    height: auto;
+    max-width: 200px; /* Set maximum width for better user experience */
+    border-radius: 5px;
+    margin: 5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid rgb(87, 87, 180);
+}
+
+.image-container img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Additional styles for slider */
+.image-slider-container {
+    width: 100%;
+}
+
+.slider-image {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin: 0 auto;
+}
+
+.vehicles-title {
+    text-align: center;
+    margin: 30px;
+    margin-bottom: 0;
+}
+
+.details p {
+    margin-bottom: 0;
+}
+
+.card-buttons {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 16px;
+}
+
+.edit-button,
+.delete-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    flex: 1;
+    margin: 0 5px;
+    transition: background-color 0.3s;
+}
+
+.edit-button {
+    background-color: #28a745;
+}
+
+.edit-button:hover {
+    background-color: #218838;
+}
+
+.delete-button {
+    background-color: #dc3545;
+}
+
+.delete-button:hover {
+    background-color: #c82333;
+}
+
+/* vehicle.css */
+
+.edit-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .edit-modal {
+    background: #fff;
+    padding: 20px;
+    max-width: 600px;
+    width: 90%; /* Adjusted to fit within the screen */
+    max-height: 90vh; /* Limit height to 90% of the viewport height */
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow-y: auto; /* Enable vertical scrolling */
+  }
+
+  .image-thumbnail {
+    max-width: 100px;
+    margin: 5px;
+  }
+
+  .image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-label {
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  .radiooption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .one-radio {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .submit-button {
+    background-color: #043b49;
+    color: white;
+    border: none;
+    padding: 8px 34px;
+    cursor: pointer;
+    border-radius: 9px;
+  }
+
+  .cancel-button {
+    background-color: #e9626d;
+    color: white;
+    border: none;
+    padding: 9px 29px;
+    cursor: pointer;
+    margin-left: 10px;
+    border-radius: 9px;
+  }
+
+  /* Add this to ensure the modal scrolls properly on smaller screens */
+  @media (max-height: 700px) {
+    .edit-modal {
+      max-height: 80vh;
+    }
+  }
+
+/* Responsive design */
+@media only screen and (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Adjust for smaller screens */
+    }
+}

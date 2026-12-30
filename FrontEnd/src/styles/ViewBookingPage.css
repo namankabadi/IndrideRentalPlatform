@@ -1,0 +1,49 @@
+/* ViewBookingPage.css */
+
+.view-booking-page {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    border: 1px solid #fff;
+    border-radius: 8px;
+    background-color: #fff;
+  }
+
+  .view-booking-page h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .booking-details p {
+    display: flex;
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .payment-details p {
+    display: flex;
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .view-booking-page .button-container {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .view-booking-page .edit-button {
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #34414f;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  .view-booking-page .edit-button:hover {
+    background-color: #043b49;
+  }
