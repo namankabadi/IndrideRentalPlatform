@@ -74,7 +74,7 @@ The following diagram illustrates the Indiride Vehicle Rental Platform architect
 
 <p align="center">
   <img
-    src="indiride-architecture.png"
+    src="Indiride Vehicle Rental Architecture.png"
     alt="Indiride Vehicle Rental Platform Architecture"
     width="100%"
   />
