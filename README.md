@@ -66,16 +66,6 @@ docker compose down -v
 
 This deletes all Docker MySQL and MongoDB data.
 
-## Security
-
-Do not commit real database passwords, JWT signing secrets, admin passwords, uploaded personal data, or environment files.
-
-Before pushing:
-
-```cmd
-git status
-git diff
-```
 
 
 
