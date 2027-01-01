@@ -77,25 +77,5 @@ git status
 git diff
 ```
 
-## Push to GitHub
-
-The repository is initialized locally but has no remote or commit yet.
-
-Create an empty GitHub repository, then run:
-
-```cmd
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git add -A
-git commit -m "Initial commit: Indiride vehicle rental platform"
-git push -u origin main
-```
-
-If GitHub blocks password authentication, authenticate with GitHub CLI:
-
-```cmd
-gh auth login
-gh auth setup-git
-```
 
 
