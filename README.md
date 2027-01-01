@@ -68,4 +68,16 @@ This deletes all Docker MySQL and MongoDB data.
 
 
 
+## System Architecture
+
+The following diagram illustrates the Indiride Vehicle Rental Platform architecture, including the React frontend, Spring Cloud API Gateway, Spring Boot microservices, and database interactions.
+
+<p align="center">
+  <img
+    src="indiride-architecture.png"
+    alt="Indiride Vehicle Rental Platform Architecture"
+    width="100%"
+  />
+</p>
+
 
